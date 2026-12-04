@@ -17,7 +17,7 @@ import plot_common as cm
 GLASS_UM = 170.0
 
 
-def compute(tilts=np.arange(0, 10.01, 0.5)):
+def compute(tilts=np.arange(0, 10.01, 0.25)):
     rows = []
     for NA in cm.NAS:
         obj = pc.Objective(NA)

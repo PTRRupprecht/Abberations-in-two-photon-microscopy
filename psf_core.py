@@ -10,7 +10,7 @@ Aberrations are phases across the back aperture (the pupil):
   * Zernike modes (Noll normalisation: a coefficient is the RMS wavefront
     error in waves);
   * layers of another refractive index above the focus (tissue, corpus
-    callosum, coverslip glass, immersion liquid), exact for every plane-wave
+    callosum, coverslip glass), exact for every plane-wave
     component of the focus because the transverse wave vector is conserved;
   * a tilted glass plate (tilted cranial window);
   * a divergent or convergent beam entering the objective.

@@ -17,10 +17,10 @@ import matplotlib.pyplot as plt
 import psf_core as pc
 import plot_common as cm
 
-RANGES = (200, 100, 60)
+RANGE = 100   # um, half-width of the plotted focus-shift range
 
 
-def compute(paraxial=np.arange(-280, 280.1, 2.0)):
+def compute(paraxial=np.arange(-110, 110.1, 1.0)):
     rows = []
     for NA in cm.NAS:
         obj = pc.Objective(NA)
@@ -32,20 +32,15 @@ def compute(paraxial=np.arange(-280, 280.1, 2.0)):
 
 def plot(rows):
     cm.style()
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=True)
-    for ax, R in zip(axs, RANGES):
-        for NA in cm.NAS:
-            r = [x for x in rows if x[0] == NA and abs(x[2]) <= R * 1.02]
-            ax.plot([x[2] for x in r], [x[3] for x in r], color=cm.NA_COLORS[NA], label=cm.na_label(NA))
-        ax.set_xlim(-R, R); ax.set_ylim(0, 1.02)
-        ax.set_title(f"± {R} µm")
-        ax.set_xlabel("focus shift (µm)")
-    axs[0].set_ylabel(cm.YLABEL)
-    fig.tight_layout(w_pad=1.0, rect=(0, 0, 1, 0.9))
-    fig.text(0.01, 0.97, "Focus moved by beam divergence at the back aperture, refocused",
-             ha="left", va="top", fontsize=9)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper right", ncol=3,
-               bbox_to_anchor=(1.0, 1.0), handlelength=1.6, columnspacing=1.2)
+    fig, ax = plt.subplots(figsize=(4.8, 3.0))
+    for NA in cm.NAS:
+        r = [x for x in rows if x[0] == NA]
+        ax.plot([x[2] for x in r], [x[3] for x in r], color=cm.NA_COLORS[NA], label=cm.na_label(NA))
+    ax.set_xlim(-RANGE, RANGE); ax.set_ylim(0, 1.02)
+    ax.set_xlabel("focus shift by beam divergence (µm, + = deeper)")
+    ax.set_ylabel(cm.YLABEL)
+    ax.set_title("Focus moved by a divergent or convergent beam, refocused")
+    ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.42), handlelength=1.8)
     return fig
 
 

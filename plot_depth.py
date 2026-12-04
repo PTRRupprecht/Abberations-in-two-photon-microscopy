@@ -2,13 +2,17 @@
 plot_depth.py -- 2P peak versus imaging depth in brain tissue, water objective.
 
 Tissue has a higher refractive index than the immersion water it replaces, so
-focusing deeper adds spherical aberration that grows with depth. Three cases:
+focusing deeper adds spherical aberration that grows with depth. Two cases:
   * grey matter throughout (n = 1.36),
-  * 100 um of corpus callosum (n = 1.40) on top, grey matter below,
-  * 200 um of corpus callosum on top, grey matter below
-(the second and third as when imaging CA1 through a hippocampal window).
+  * 200 um of corpus callosum (n = 1.40) on top, grey matter below, as when
+    imaging CA1 through a hippocampal window.
 The microscope is refocused at every depth; no correction collar. The peak is
-relative to an aberration-free focus in the medium the focus lies in.
+relative to an aberration-free focus in the medium the focus lies in. Set
+CASES to add other layer thicknesses.
+
+At high NA and strong aberration the focus breaks up into several lobes along
+the axis; where the brightest lobe hands over to another one, the curve has a
+kink or a small bump (see plot_axial_lobes.py).
 
     python plot_depth.py            -> output/plots/depth.png, .svg, .csv
 """
@@ -20,8 +24,7 @@ import psf_core as pc
 import plot_common as cm
 
 CASES = [("grey matter, n = 1.36", 0.0, "-"),
-         ("100 µm corpus callosum (n = 1.40), then n = 1.36", 100.0, "--"),
-         ("200 µm corpus callosum (n = 1.40), then n = 1.36", 200.0, ":")]
+         ("200 µm corpus callosum (n = 1.40), then n = 1.36", 200.0, "--")]
 
 
 def branches(T, t_cc):
