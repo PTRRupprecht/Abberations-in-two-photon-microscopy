@@ -1,6 +1,6 @@
 # Two-photon PSFs and optical aberrations
 
-Simulated z-stacks of aberrated two-photon point spread functions, for ideal NA 0.6-1.0 objectives at 920 nm, simulated using wave optics with the help of Claude (Opus 5.5). The results are described and discussed in this blog post.
+Simulated z-stacks of aberrated two-photon point spread functions, for ideal NA 0.6-1.0 objectives at 920 nm, simulated using wave optics with the help of Claude (Opus 5.5). The results are described and discussed in [this blog post](https://gcamp6f.com/2026/12/04/typical-aberrations-of-two-photon-point-spread-functions/).
 
 ![Coma aberrations](05_coma.gif)
 
