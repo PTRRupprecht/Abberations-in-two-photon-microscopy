@@ -7,7 +7,6 @@ Simulated z-stacks of aberrated two-photon point spread functions, for ideal NA 
 ## Reproduce results
 
 ```
-pip install -r requirements.txt
 python make_psf_gifs.py        # 7 GIFs each at NA 0.6 and 0.8, saved in output/gifs/
 python plot_depth.py           # each plot script writes PNG, SVG and CSV to output/plots/
 python plot_coverslip.py
